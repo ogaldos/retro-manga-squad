@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RETRO MANGA SQUAD — Juego Arcade 16-Bit</title>
+  <meta name="description" content="Beat 'em up arcade estilo Retro Manga con 4 personajes jugables, cut-ins de cómic, asistencias de equipo y música chiptune 16-bit." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23d92b3a' stroke='%23141218' stroke-width='6'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Impact,sans-serif' font-size='34' fill='%23f8d24c'%3ERM%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:wght@600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="manga-page-shell">
+    <!-- ==================== PANTALLA 1: PORTADA MANGA ==================== -->
+    <section id="screen-title" class="screen screen-active" aria-label="Portada Retro Manga Squad">
+      <header class="magazine-masthead">
+        <div class="masthead-meta">
+          <span class="issue-stamp">TOMO 01 · EDICIÓN ARCADE</span>
+          <span class="jp-stamp">レトロ・マンガ・スクワッド</span>
+          <button id="btn-title-mute" class="ink-btn ink-btn-sm" type="button" aria-label="Activar o silenciar sonido">🔊 SONIDO</button>
+        </div>
+        <h1 class="main-logo">
+          <span class="logo-top">RETRO MANGA</span>
+          <span class="logo-bottom">SQUAD!!</span>
+        </h1>
+        <p class="masthead-sub">BEAT 'EM UP 16-BIT · 4 HÉROES · CUT-INS DE CÓMIC · 3 CAPÍTULOS</p>
+      </header>
+
+      <div class="cover-spread" id="cover-spread" aria-label="Los 4 protagonistas">
+        <!-- Generado dinámicamente con los 4 retratos reales -->
+      </div>
+
+      <div class="title-actions">
+        <button id="btn-start-select" class="ink-btn ink-btn-primary ink-btn-lg" type="button">
+          ▶ INSERT COIN · JUGAR
+        </button>
+        <button id="btn-open-scores" class="ink-btn" type="button">
+          🏆 RÉCORDS ARCADE
+        </button>
+        <button id="btn-open-controls" class="ink-btn" type="button">
+          🎮 CONTROLES
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PANTALLA 2: SELECCIÓN DE PERSONAJE ==================== -->
+    <section id="screen-select" class="screen" aria-label="Selección de personaje">
+      <header class="select-header">
+        <button id="btn-back-title" class="ink-btn ink-btn-sm" type="button">← PORTADA</button>
+        <div class="select-title-wrap">
+          <span class="jp-mini">キャラクター選択</span>
+          <h2 class="section-heading">ELIGE A TU PROTAGONISTA</h2>
+        </div>
+        <span class="squad-tip">Los otros 3 lucharán como ASISTENCIA (C) o CAMBIO (Q)</span>
+      </header>
+
+      <div class="roster-grid" id="roster-grid">
+        <!-- 4 paneles manga generados desde src/characters.js -->
+      </div>
+
+      <footer class="select-footer">
+        <div class="selected-banner" id="selected-banner"></div>
+        <button id="btn-launch-game" class="ink-btn ink-btn-primary ink-btn-lg" type="button">
+          ⚡ ¡EMPEZAR CAPÍTULO 01!
+        </button>
+      </footer>
+    </section>
+
+    <!-- ==================== PANTALLA 3: JUEGO ARCADE ==================== -->
+    <section id="screen-game" class="screen" aria-label="Arena de combate">
+      <div class="hud-top">
+        <div class="hud-hero-panel">
+          <div class="hud-avatar-frame" id="hud-avatar-frame">
+            <img id="hud-avatar-img" src="assets/portraits/kai.png" alt="Retrato del héroe activo" />
+          </div>
+          <div class="hud-bars">
+            <div class="hud-name-row">
+              <strong id="hud-hero-name">KAI</strong>
+              <span id="hud-stage-label" class="hud-chapter">CAPÍTULO 01: CALLEJÓN DE TINTA</span>
+            </div>
+            <div class="meter-row">
+              <span class="meter-label">VIDA</span>
+              <div class="meter-track">
+                <div id="hud-hp-fill" class="meter-fill meter-hp" style="width: 100%"></div>
+              </div>
+              <span id="hud-hp-text" class="meter-num">115/115</span>
+            </div>
+            <div class="meter-row">
+              <span class="meter-label">TINTA</span>
+              <div class="meter-track">
+                <div id="hud-super-fill" class="meter-fill meter-super" style="width: 35%"></div>
+              </div>
+              <span id="hud-super-text" class="meter-num">35%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hud-center-stats">
+          <div class="score-box">
+            <span class="score-label">PUNTOS</span>
+            <span id="hud-score" class="score-value">000000</span>
+          </div>
+          <div id="hud-combo-badge" class="combo-badge hidden">
+            <span id="hud-combo-num">0</span> HIT!
+          </div>
+        </div>
+
+        <div class="hud-squad-panel" aria-label="Asistencias de la cuadrilla">
+          <span class="squad-mini-label">ASISTENCIA [C] · CAMBIO [Q]</span>
+          <div class="squad-assist-list" id="hud-assist-list">
+            <!-- 3 retratos clicables de los compañeros -->
+          </div>
+        </div>
+      </div>
+
+      <div id="boss-bar-wrap" class="boss-bar-wrap hidden">
+        <span id="boss-name" class="boss-name">JEFE</span>
+        <div class="boss-track">
+          <div id="boss-hp-fill" class="boss-fill" style="width: 100%"></div>
+        </div>
+      </div>
+
+      <div class="canvas-frame filter-color" id="canvas-frame">
+        <canvas id="game-canvas" width="960" height="540"></canvas>
+        <div class="crt-overlay" aria-hidden="true"></div>
+      </div>
+
+      <div class="game-toolbar">
+        <div class="toolbar-left">
+          <button id="btn-filter" class="ink-btn ink-btn-sm" type="button">🎨 MODO: COLOR</button>
+          <button id="btn-game-mute" class="ink-btn ink-btn-sm" type="button">🔊 SONIDO</button>
+          <button id="btn-swap-hero" class="ink-btn ink-btn-sm" type="button">🔄 CAMBIAR [Q]</button>
+        </div>
+        <div class="toolbar-keys-hint">
+          Mover: <kbd>WASD</kbd>/<kbd>↑↓←→</kbd> · Golpe: <kbd>J</kbd>/<kbd>Z</kbd> · Salto: <kbd>K</kbd>/<kbd>Espacio</kbd> · Super: <kbd>L</kbd>/<kbd>X</kbd> · Asistencia: <kbd>C</kbd> · Dash: <kbd>Shift</kbd>
+        </div>
+        <div class="toolbar-right">
+          <button id="btn-pause" class="ink-btn ink-btn-sm" type="button">⏸ PAUSA [P]</button>
+          <button id="btn-quit" class="ink-btn ink-btn-sm" type="button">✕ SALIR</button>
+        </div>
+      </div>
+
+      <!-- Controles táctiles para móvil / tablet -->
+      <div class="touch-controls" id="touch-controls" aria-label="Controles táctiles">
+        <div class="dpad">
+          <button type="button" class="dpad-btn dpad-up" data-touch="up">▲</button>
+          <button type="button" class="dpad-btn dpad-left" data-touch="left">◀</button>
+          <button type="button" class="dpad-btn dpad-right" data-touch="right">▶</button>
+          <button type="button" class="dpad-btn dpad-down" data-touch="down">▼</button>
+        </div>
+        <div class="action-pad">
+          <button type="button" class="pad-btn pad-attack" data-action="attack">GOLPE</button>
+          <button type="button" class="pad-btn pad-jump" data-action="jump">SALTO</button>
+          <button type="button" class="pad-btn pad-dash" data-action="dash">DASH</button>
+          <button type="button" class="pad-btn pad-assist" data-action="assist">EQUIPO</button>
+          <button type="button" class="pad-btn pad-super" data-action="super">SUPER</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MODAL: CONTROLES ==================== -->
+    <div id="modal-controls" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="controls-heading">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="controls-heading">MANUAL DE COMBATE MANGA</h3>
+          <button class="ink-btn ink-btn-sm modal-close" data-close="modal-controls" type="button">✕</button>
+        </div>
+        <ul class="controls-list">
+          <li><strong>Moverse (2.5D):</strong> <kbd>W A S D</kbd> o <kbd>Flechas</kbd></li>
+          <li><strong>Combo de 3 golpes:</strong> <kbd>J</kbd> o <kbd>Z</kbd> (pulsa 3 veces seguidas)</li>
+          <li><strong>Saltar / Patada aérea:</strong> <kbd>K</kbd> o <kbd>Espacio</kbd> (+ golpe en el aire)</li>
+          <li><strong>Esquive de Tinta (Dash):</strong> <kbd>Shift</kbd> o <kbd>B</kbd></li>
+          <li><strong>Súper Cut-In Manga (100% Tinta):</strong> <kbd>L</kbd> o <kbd>X</kbd></li>
+          <li><strong>Llamar Asistencia de Equipo:</strong> <kbd>C</kbd> o <kbd>U</kbd> (o clic en un retrato)</li>
+          <li><strong>Cambiar de Héroe al instante:</strong> <kbd>Q</kbd> o <kbd>Tab</kbd></li>
+          <li><strong>Pausa:</strong> <kbd>P</kbd></li>
+        </ul>
+        <p class="controls-tip">💡 Rompe cajas de ramen y pilas de manga en el escenario para recuperar vida y cargar tu barra de tinta especial.</p>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: RÉCORDS ==================== -->
+    <div id="modal-scores" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="scores-heading">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="scores-heading">🏆 SALÓN DE LA FAMA ARCADE</h3>
+          <button class="ink-btn ink-btn-sm modal-close" data-close="modal-scores" type="button">✕</button>
+        </div>
+        <ol id="leaderboard-list" class="leaderboard-list"></ol>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: GAME OVER / CONTINUE ==================== -->
+    <div id="modal-gameover" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="gameover-heading">
+      <div class="modal-card modal-dramatic">
+        <span class="jp-mini">ゲームオーバー</span>
+        <h3 id="gameover-heading" class="dramatic-title">¡DERROTADO EN VIÑETA!</h3>
+        <p id="gameover-summary" class="summary-line"></p>
+        <div class="modal-actions">
+          <button id="btn-continue" class="ink-btn ink-btn-primary" type="button">⚡ INSERT COIN · CONTINUAR</button>
+          <button id="btn-gameover-select" class="ink-btn" type="button">CAMBIAR PERSONAJE</button>
+          <button id="btn-gameover-title" class="ink-btn" type="button">PORTADA</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL: VICTORIA FINAL ==================== -->
+    <div id="modal-victory" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="victory-heading">
+      <div class="modal-card modal-victory-card">
+        <span class="jp-mini">完全勝利 · ¡FIN DEL TOMO 01!</span>
+        <h3 id="victory-heading" class="dramatic-title">¡LA CUADRILLA SALVÓ EL MANGA!</h3>
+        <div class="victory-squad-strip" id="victory-squad-strip"></div>
+        <div class="victory-stats" id="victory-stats"></div>
+        <form id="score-form" class="score-form">
+          <label for="initials-input">TUS INICIALES ARCADE (3 LETRAS):</label>
+          <div class="score-form-row">
+            <input id="initials-input" type="text" maxlength="3" value="RMS" required autocomplete="off" />
+            <button type="submit" class="ink-btn ink-btn-primary">GUARDAR RÉCORD</button>
+          </div>
+        </form>
+        <div class="modal-actions">
+          <button id="btn-victory-replay" class="ink-btn ink-btn-primary" type="button">▶ JUGAR OTRA VEZ</button>
+          <button id="btn-victory-title" class="ink-btn" type="button">PORTADA</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
