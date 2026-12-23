@@ -6,10 +6,10 @@ Juego arcade **beat 'em up 16-bit estilo Retro Manga** protagonizado por los 4 p
 
 | Personaje | Rol | Técnica Especial (Cut-In) | Asistencia |
 | :--- | :--- | :--- | :--- |
-| **KAI** | Luchador Urbano (gorro y sudadera roja) | **Huracán Carmesí** (`必殺・紅嵐`) | Uppercut Callejero |
-| **LEO** | Titán de Choque (abrigo azul y bufanda gris) | **Impacto Glacial** (`奥義・氷震`) | Placaje Ártico |
-| **MARCO** | Estratega Marcial (camiseta negra) | **Tinta Zenit** (`極意・墨斬`) | Onda Caligráfica |
-| **REX** | Relámpago Peludo (perrito negro con placa azul) | **Mega Ladrido** (`必殺・超咆哮`) | Tornado Zoomies |
+| **Oussama** | Luchador Urbano (gorro y sudadera roja) | **Huracán Carmesí** (`必殺・紅嵐`) | Uppercut Callejero |
+| **Pedro** | Titán de Choque (abrigo azul y bufanda gris) | **Impacto Glacial** (`奥義・氷震`) | Placaje Ártico |
+| **Oscar** | Estratega Marcial (camiseta negra) | **Tinta Zenit** (`極意・墨斬`) | Onda Caligráfica |
+| **Sua** | Relámpago Peludo (perrito negro con placa azul) | **Mega Ladrido** (`必殺・超咆哮`) | Tornado Zoomies |
 
 > **¿Quieres poner sus nombres reales?** Abre [`src/characters.js`](src/characters.js) y edita el campo `name` (y las frases `introLine`/`victoryLine` si quieres) de cada uno de los 4 personajes.
 

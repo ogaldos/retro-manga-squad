@@ -7,7 +7,7 @@
 export const CHARACTERS = [
   {
     id: 'kai',
-    name: 'KAI',
+    name: 'Oussama',
     jpTitle: '紅の拳 · PUÑO CARMESÍ',
     role: 'Luchador Urbano',
     tagline: 'Rápido con el gorro puesto. Encadena combos de boxeo callejero sin parar.',
@@ -53,7 +53,7 @@ export const CHARACTERS = [
   },
   {
     id: 'leo',
-    name: 'LEO',
+    name: 'Pedro',
     jpTitle: '蒼の鉄壁 · IMPACTO AZUL',
     role: 'Titán de Choque',
     tagline: 'Abrigo térmico, bufanda al viento y placajes capaces de partir viñetas.',
@@ -99,7 +99,7 @@ export const CHARACTERS = [
   },
   {
     id: 'marco',
-    name: 'MARCO',
+    name: 'Oscar',
     jpTitle: '墨の達人 · MAESTRO SUMI',
     role: 'Estratega Marcial',
     tagline: 'Precisión clásica y ondas de tinta capaces de barrer a toda una oleada.',
@@ -145,7 +145,7 @@ export const CHARACTERS = [
   },
   {
     id: 'rex',
-    name: 'REX',
+    name: 'Sua',
     jpTitle: '雷の番犬 · RAYO PELUDO',
     role: 'Relámpago Ágil',
     tagline: 'El más veloz del equipo: esquiva golpes, gira como un tornado y ladra ondas sónicas.',

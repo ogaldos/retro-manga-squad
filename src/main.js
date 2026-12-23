@@ -2,7 +2,7 @@ import { CHARACTERS, getCharacterById } from './characters.js';
 import { RetroMangaAudio } from './audio.js';
 import { RetroMangaGame } from './game.js';
 
-const STORAGE_SCORES_KEY = 'rms_leaderboard_v1';
+const STORAGE_SCORES_KEY = 'rms_leaderboard_v2';
 const FILTERS = [
   { id: 'color', label: '🎨 MODO: COLOR' },
   { id: 'manga', label: '🖋 MODO: MANGA B&N' },
@@ -10,10 +10,10 @@ const FILTERS = [
 ];
 
 const DEFAULT_SCORES = [
-  { initials: 'KAI', hero: 'KAI', score: 11200, rank: 'A' },
-  { initials: 'LEO', hero: 'LEO', score: 9400, rank: 'A' },
-  { initials: 'MRC', hero: 'MARCO', score: 7800, rank: 'B' },
-  { initials: 'REX', hero: 'REX', score: 6500, rank: 'B' },
+  { initials: 'OUS', hero: 'Oussama', score: 11200, rank: 'A' },
+  { initials: 'PED', hero: 'Pedro', score: 9400, rank: 'A' },
+  { initials: 'OSC', hero: 'Oscar', score: 7800, rank: 'B' },
+  { initials: 'SUA', hero: 'Sua', score: 6500, rank: 'B' },
 ];
 
 const audio = new RetroMangaAudio();

@@ -21,6 +21,10 @@ test('los 4 personajes tienen retratos y cabezas recortadas existentes en disco'
     assert.ok(ch.superMove && ch.superMove.damage > 0);
     assert.ok(ch.assist && ch.assist.damage > 0);
   }
+  assert.deepEqual(
+    CHARACTERS.map((c) => c.name),
+    ['Oussama', 'Pedro', 'Oscar', 'Sua']
+  );
   assert.equal(getCharacterById('rex').isDog, true);
   assert.equal(getCharacterById('inexistente').id, CHARACTERS[0].id);
 });
